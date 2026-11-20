@@ -513,6 +513,9 @@ export default class Player extends PathingEntity {
         this.lastStepX = this.x - 1;
         this.lastStepZ = this.z;
         this.isActive = true;
+        
+        this.run = 1
+        this.setVar(VarPlayerType.RUN, this.run);
     }
 
     onReconnect() {
