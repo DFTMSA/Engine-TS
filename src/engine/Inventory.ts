@@ -244,6 +244,10 @@ export class Inventory {
         const hasCount = this.getItemCount(id);
         const stockObj = InvType.get(this.type).stockobj?.includes(id) === true;
 
+        if (stockObj) {
+            return new InventoryTransaction(count, count, []);
+        }
+
         if (assureFullRemoval && hasCount < count) {
             return new InventoryTransaction(count, 0, []);
         } else if (!assureFullRemoval && hasCount < 1) {
