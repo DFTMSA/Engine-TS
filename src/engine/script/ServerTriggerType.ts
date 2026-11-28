@@ -159,7 +159,9 @@ enum ServerTriggerType {
     ZONEEXIT = 164,
     CHANGESTAT = 165,
     AI_SPAWN = 166,
-    AI_DESPAWN = 167
+    AI_DESPAWN = 167,
+
+    OPEN_GRIDMASTER_IF = 168
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace

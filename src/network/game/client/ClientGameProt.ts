@@ -75,6 +75,7 @@ export default class ClientGameProt {
     static readonly CLOSE_MODAL = new ClientGameProt(231, 0);
     static readonly RESUME_P_COUNTDIALOG = new ClientGameProt(237, 4);
     static readonly TUT_CLICKSIDE = new ClientGameProt(175, 1);
+    static readonly OPEN_GRIDMASTER = new ClientGameProt(254, 0);
 
     static readonly MOVE_OPCLICK = new ClientGameProt(93, -1);
     static readonly REPORT_ABUSE = new ClientGameProt(190, 10); // todo: rename to SEND_SNAPSHOT

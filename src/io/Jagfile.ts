@@ -335,6 +335,7 @@ export const KNOWN_NAMES: string[] = [
     'compass.dat',
     'cross.dat',
     'gnomeball_buttons.dat',
+    'gridmaster_sprites.dat',
     'headicons.dat',
     'hitmarks.dat',
     // index.dat

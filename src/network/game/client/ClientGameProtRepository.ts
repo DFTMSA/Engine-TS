@@ -39,6 +39,7 @@ import ReportAbuseDecoder from '#/network/game/client/codec/ReportAbuseDecoder.j
 import ResumePauseButtonDecoder from '#/network/game/client/codec/ResumePauseButtonDecoder.js';
 import ResumePCountDialogDecoder from '#/network/game/client/codec/ResumePCountDialogDecoder.js';
 import TutClickSideDecoder from '#/network/game/client/codec/TutClickSideDecoder.js';
+import OpenGridmasterDecoder from '#/network/game/client/codec/OpenGridmasterDecoder.js';
 import ChatSetModeHandler from '#/network/game/client/handler/ChatSetModeHandler.js';
 import ClientCheatHandler from '#/network/game/client/handler/ClientCheatHandler.js';
 import CloseModalHandler from '#/network/game/client/handler/CloseModalHandler.js';
@@ -75,6 +76,7 @@ import ResumePauseButtonHandler from '#/network/game/client/handler/ResumePauseB
 import ResumePCountDialogHandler from '#/network/game/client/handler/ResumePCountDialogHandler.js';
 import TutClickSideHandler from '#/network/game/client/handler/TutClickSideHandler.js';
 import RebuildGetMapsHandler from '#/network/game/client/handler/RebuildGetMapsHandler.js';
+import OpenGridmasterHandler from '#/network/game/client/handler/OpenGridmasterHandler.js';
 
 class ClientGameProtRepository {
     decoders: Map<number, ClientGameMessageDecoder<ClientGameMessage>> = new Map();
@@ -106,6 +108,7 @@ class ClientGameProtRepository {
         this.bind(new FriendListAddDecoder(), new FriendListAddHandler());
         this.bind(new FriendListDelDecoder(), new FriendListDelHandler());
         this.bind(new IdleTimerDecoder(), new IdleTimerHandler());
+        this.bind(new OpenGridmasterDecoder(), new OpenGridmasterHandler());
         this.bind(new IfButtonDecoder(), new IfButtonHandler());
         this.bind(new IdkSaveDesignDecoder(), new IdkSaveDesignHandler());
         this.bind(new IgnoreListAddDecoder(), new IgnoreListAddHandler());
