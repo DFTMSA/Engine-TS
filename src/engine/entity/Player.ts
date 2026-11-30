@@ -404,8 +404,6 @@ export default class Player extends PathingEntity {
     chatEffect: number | null = null;
     chatRights: number | null = null;
     
-    xp_multiplier: number = 5;
-
     constructor(username: string, username37: bigint, hash64: bigint) {
         super(
             0, 3094, 3106, // tutorial island
@@ -1753,7 +1751,8 @@ export default class Player extends PathingEntity {
             return;
         }
 
-        const multi = this.xp_multiplier;
+        //Varp 474 = gridmaster_xp_multiplier
+        const multi = this.getVar(474);
         this.stats[stat] += xp * multi;
 
         // cap to 200m, this is represented as "2 billion" because we use 32-bit signed integers and divide by 10 to give us a decimal point
