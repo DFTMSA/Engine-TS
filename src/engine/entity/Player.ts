@@ -84,6 +84,9 @@ for (let i = 0; i < 99; i++) {
     levelExperience[i] = Math.floor(acc / 4) * 10;
 }
 
+const varp_gridmaster_xp_multiplier = 474;
+const varp_relic_corner_cutter = 483;
+
 export function getLevelByExp(exp: number) {
     for (let i = 98; i >= 0; i--) {
         if (exp >= levelExperience[i]) {
@@ -694,6 +697,11 @@ export default class Player extends PathingEntity {
             const clampWeight = Math.min(Math.max(weightKg, 0), 64);
             const loss = 0  // (67 + (67 * clampWeight) / 64) | 0;
             this.runenergy = Math.max(this.runenergy - loss, 0);
+            if (this.getVar(varp_relic_corner_cutter) == true) {
+                // XP gain is 20% of OSRS Grid Master but occurs 10x more frequently (every tick vs every 10 ticks)
+                var corner_cutter_xp = Math.floor(100 + Math.floor(20 * this.baseLevels[PlayerStat.AGILITY] / 3) / 5);
+                this.addXp(PlayerStat.AGILITY, corner_cutter_xp);
+            }
         }
 
         if (this.runenergy === 0) {
@@ -1751,8 +1759,7 @@ export default class Player extends PathingEntity {
             return;
         }
 
-        //Varp 474 = gridmaster_xp_multiplier
-        const multi = this.getVar(474);
+        const multi = this.getVar(varp_gridmaster_xp_multiplier);
         this.stats[stat] += xp * multi;
 
         // cap to 200m, this is represented as "2 billion" because we use 32-bit signed integers and divide by 10 to give us a decimal point
