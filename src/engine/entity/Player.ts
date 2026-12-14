@@ -698,8 +698,8 @@ export default class Player extends PathingEntity {
             const loss = 0  // (67 + (67 * clampWeight) / 64) | 0;
             this.runenergy = Math.max(this.runenergy - loss, 0);
             if (this.getVar(varp_relic_corner_cutter) == true) {
-                // XP gain is 20% of OSRS Grid Master but occurs 10x more frequently (every tick vs every 10 ticks)
-                var corner_cutter_xp = Math.floor(100 + Math.floor(20 * this.baseLevels[PlayerStat.AGILITY] / 3) / 5);
+                // XP gain is 10% of OSRS Grid Master but occurs 10x more frequently (every tick vs every 10 ticks)
+                var corner_cutter_xp = Math.floor(100 + Math.floor(20 * this.baseLevels[PlayerStat.AGILITY] / 3) / 10);
                 this.addXp(PlayerStat.AGILITY, corner_cutter_xp);
             }
         }
