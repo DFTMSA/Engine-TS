@@ -111,6 +111,7 @@ export const enum ScriptOpcode {
     IF_SETPOSITION, // official
     IF_SETRECOL,
     IF_SETRESUMEBUTTONS,
+    IF_SETSCROLLPOS, // official
     IF_SETTAB,
     IF_SETTABACTIVE,
     IF_SETTEXT, // official
@@ -552,6 +553,7 @@ export const ScriptOpcodeMap: Map<string, number> = new Map([
     ['IF_SETPOSITION', ScriptOpcode.IF_SETPOSITION],
     ['IF_SETRECOL', ScriptOpcode.IF_SETRECOL],
     ['IF_SETRESUMEBUTTONS', ScriptOpcode.IF_SETRESUMEBUTTONS],
+    ['IF_SETSCROLLPOS', ScriptOpcode.IF_SETSCROLLPOS],
     ['IF_SETTAB', ScriptOpcode.IF_SETTAB],
     ['IF_SETTABACTIVE', ScriptOpcode.IF_SETTABACTIVE],
     ['IF_SETTEXT', ScriptOpcode.IF_SETTEXT],

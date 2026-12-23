@@ -19,6 +19,7 @@ export default class ServerGameProt {
     static readonly IF_SETTEXT = new ServerGameProt(201, -2);
     static readonly IF_SETNPCHEAD = new ServerGameProt(204, 4);
     static readonly IF_SETPOSITION = new ServerGameProt(209, 6);
+    static readonly IF_SETSCROLLPOS = new ServerGameProt(34, 4);
 
     // tutorial area
     static readonly TUT_FLASH = new ServerGameProt(126, 1);

@@ -48,6 +48,7 @@ import IfSetPlayerHead from '#/network/game/server/model/IfSetPlayerHead.js';
 import IfSetPosition from '#/network/game/server/model/IfSetPosition.js';
 import IfSetRecol from '#/network/game/server/model/IfSetRecol.js';
 import IfSetTabActive from '#/network/game/server/model/IfSetTabActive.js';
+import IfSetScrollPos from '#/network/game/server/model/IfSetScrollPos.js';
 import IfSetText from '#/network/game/server/model/IfSetText.js';
 import PCountDialog from '#/network/game/server/model/PCountDialog.js';
 import SynthSound from '#/network/game/server/model/SynthSound.js';
@@ -755,6 +756,14 @@ const PlayerOps: CommandHandlers = {
 
         state.activePlayer.write(new IfSetPosition(com, x, y));
     }),
+
+    [ScriptOpcode.IF_SETSCROLLPOS]: state => {
+        const [com, y] = state.popInts(2);
+
+        check(com, NumberNotNull);
+
+        state.activePlayer.write(new IfSetScrollPos(com, y));
+    },
 
     [ScriptOpcode.STAT_ADVANCE]: checkedHandler(ActivePlayer, state => {
         const [stat, xp] = state.popInts(2);
