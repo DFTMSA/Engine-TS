@@ -518,6 +518,9 @@ const ScriptOpcodePointers: {
         require: ['p_active_player'],
         require2: ['p_active_player2']
     },
+    [ScriptOpcode.IF_SETSCROLLPOS]: {
+        require: ['active_player']
+    },
     [ScriptOpcode.STRONGQUEUE]: {
         require: ['active_player'],
         require2: ['active_player2']
